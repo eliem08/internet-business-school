@@ -32,6 +32,9 @@ def build_parser():
     ap = argparse.ArgumentParser(prog="internet-business-school")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("curriculum")
+    sub.add_parser("lesson", help="read one lesson: text, worked example, exercise, grading").add_argument("key")
+    sub.add_parser("rubric", help="what each level of a rubric means").add_argument("key")
+    sub.add_parser("course", help="the whole course as one page").add_argument("--out", default="course.html")
     sub.add_parser("demo")
     store = os.environ.get("IBS_STORE", "school.json")
     e = sub.add_parser("enroll", help="add a student")
@@ -59,6 +62,23 @@ def _run(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "demo":
         demo()
+        return 0
+    if a.cmd in ("lesson", "rubric", "course"):
+        from .course import course_html, lesson_text, rubric_text
+
+        school = School()
+        if a.cmd == "lesson":
+            if a.key not in school.lessons:
+                raise ValueError(f"no lesson {a.key!r}; one of {school.order}")
+            print(lesson_text(a.key, school.lessons[a.key].title))
+        elif a.cmd == "rubric":
+            if a.key not in school.rubrics:
+                raise ValueError(f"no rubric {a.key!r}; one of {sorted(school.rubrics)}")
+            print(rubric_text(a.key, school.rubrics[a.key].criteria))
+        else:
+            with open(a.out, "w", encoding="utf-8") as fh:
+                fh.write(course_html([school.lessons[k] for k in school.order], school.rubrics))
+            print(f"wrote {a.out}: {len(school.order)} lessons and {len(school.rubrics)} rubrics")
         return 0
     if a.cmd != "curriculum":
         return _student(a)

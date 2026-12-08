@@ -37,5 +37,21 @@
  {
   "op": "demo",
   "payload": {}
+ },
+ {
+  "op": "lesson",
+  "payload": {
+   "key": "pricing"
+  }
+ },
+ {
+  "op": "rubric",
+  "payload": {
+   "key": "analysis"
+  }
+ },
+ {
+  "op": "course",
+  "payload": {}
  }
 ]

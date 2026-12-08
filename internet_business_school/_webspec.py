@@ -7,6 +7,60 @@ SPEC = {
     "state": {},
     "ops": [
         {"prefix": ["curriculum"], "title": "Curriculum", "fields": [], "id": "curriculum"},
+        {
+            "prefix": ["lesson"],
+            "title": "Read one lesson: text, worked example, exercise, grading",
+            "fields": [
+                {
+                    "dest": "key",
+                    "flag": None,
+                    "kind": "text",
+                    "required": True,
+                    "choices": None,
+                    "default": None,
+                    "help": None,
+                    "scope": "op",
+                    "append": False,
+                }
+            ],
+            "id": "lesson",
+        },
+        {
+            "prefix": ["rubric"],
+            "title": "What each level of a rubric means",
+            "fields": [
+                {
+                    "dest": "key",
+                    "flag": None,
+                    "kind": "text",
+                    "required": True,
+                    "choices": None,
+                    "default": None,
+                    "help": None,
+                    "scope": "op",
+                    "append": False,
+                }
+            ],
+            "id": "rubric",
+        },
+        {
+            "prefix": ["course"],
+            "title": "The whole course as one page",
+            "fields": [
+                {
+                    "dest": "out",
+                    "flag": "--out",
+                    "kind": "output",
+                    "required": False,
+                    "choices": None,
+                    "default": "course.html",
+                    "help": None,
+                    "scope": "op",
+                    "append": False,
+                }
+            ],
+            "id": "course",
+        },
         {"prefix": ["demo"], "title": "Demo", "fields": [], "id": "demo"},
         {
             "prefix": ["enroll"],

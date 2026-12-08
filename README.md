@@ -79,7 +79,7 @@ Proprietary. Copyright (c) 2026 eliem08. All rights reserved. Use requires a pai
 
 - **Curriculum graph**: modules → lessons with prerequisites (DAG, cycle-checked)
   covering foundations, distribution, product, monetisation, operations with agents
-- **Case studies** attached to lessons (case method, HBS-style)
+- **The first course written**: every lesson has its text, a worked example, an exercise and how it is graded
 - **Assignments** graded with weighted **rubrics** (criteria × levels 0–4)
 - **Proof-of-work** assignments: you submit metrics (visitors, signups, revenue)
   and they must cross thresholds — "launch a landing page with 100 visitors"
@@ -94,6 +94,23 @@ pip install -e .
 internet-business-school curriculum
 internet-business-school demo
 ```
+
+## The first course: From idea to first dollar
+
+```bash
+internet-business-school lesson niche          # goal, the lesson, a worked example, the exercise, the grading
+internet-business-school rubric analysis       # what levels 0 to 4 mean for each criterion
+internet-business-school course --out course.html
+```
+
+- **Nine lessons** (about 1,700 words), from picking a niche through a landing page, SEO, building in public,
+  paid ads (elective), pricing, checkout, running the company with agents, and the capstone first dollar.
+- **Each lesson ends in work:** a memo graded on a rubric, or a number proved from a dashboard (100 visitors,
+  50 followers, 10 sign-ups, $1 of revenue from a stranger).
+- **Both rubrics describe every level.** Students know what a 2 or a 4 looks like before they hand anything in.
+- **Worked examples use invented numbers** (one made-up founder, Sam) and say so. There are no unsourced
+  success stories.
+- **Not reviewed yet:** written by me and not yet checked by a teacher or a cohort. The price is not set.
 
 ## Roadmap
 
