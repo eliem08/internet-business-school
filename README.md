@@ -34,7 +34,7 @@ docker build -t internet-business-school . && docker run -p 8000:8000 -e API_KEY
 
 Every API call needs `Authorization: Bearer <key>` once any key exists; a server on a public address refuses to start without one. Calls are rate-limited per key (60/min, `--rate`) and metered: `internet-business-school-web usage` prints calls per key for billing.
 
-Endpoints: `POST /api/curriculum`, `POST /api/demo`, `POST /api/enroll`, `POST /api/submit`, `POST /api/progress`, `POST /api/graduate`, `POST /api/verify`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
+Endpoints: `POST /api/curriculum`, `POST /api/lesson`, `POST /api/rubric`, `POST /api/course`, `POST /api/demo`, `POST /api/enroll`, `POST /api/submit`, `POST /api/progress`, `POST /api/graduate`, `POST /api/verify`, plus `GET /healthz` and `GET /api/spec` (machine-readable field list).
 Files are sent as `{"name": ..., "content": ...}`, folders as `{"files": [...]}` or a base64 zip.
 
 ## Deploy and sell
